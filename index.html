@@ -5,476 +5,105 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Itinerario Financiero - Julio 2026</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: #F5F1EA;
-            min-height: 100vh;
-            padding: 20px;
-            color: #2C3E2D;
+            background: #F5F1EA; min-height: 100vh; padding: 20px; color: #2C3E2D;
         }
-        
         .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            background: #FDFBF7;
-            border-radius: 12px;
-            box-shadow: 0 4px 20px rgba(44, 62, 45, 0.08);
-            padding: 30px;
-            border: 1px solid #E8E0D1;
+            max-width: 1200px; margin: 0 auto; background: #FDFBF7; border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(44, 62, 45, 0.08); padding: 30px; border: 1px solid #E8E0D1;
         }
-        
-        h1 {
-            color: #2C5F5D;
-            text-align: center;
-            margin-bottom: 10px;
-            font-size: 2em;
-            font-weight: 600;
-            letter-spacing: -0.5px;
-        }
-        
-        .subtitle {
-            text-align: center;
-            color: #6B7F5C;
-            margin-bottom: 30px;
-            font-weight: 300;
-            letter-spacing: 0.5px;
-        }
-        
-        .summary-cards {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 20px;
-            margin-bottom: 30px;
-        }
-        
+        h1 { color: #2C5F5D; text-align: center; margin-bottom: 10px; font-size: 2em; font-weight: 600; letter-spacing: -0.5px; }
+        .subtitle { text-align: center; color: #6B7F5C; margin-bottom: 30px; font-weight: 300; letter-spacing: 0.5px; }
+        .summary-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-bottom: 30px; }
         .card {
-            background: linear-gradient(135deg, #2C5F5D 0%, #3D5B59 100%);
-            color: #FDFBF7;
-            padding: 24px;
-            border-radius: 10px;
-            box-shadow: 0 4px 15px rgba(44, 95, 93, 0.15);
-            border: 1px solid rgba(201, 169, 97, 0.2);
+            background: linear-gradient(135deg, #2C5F5D 0%, #3D5B59 100%); color: #FDFBF7;
+            padding: 24px; border-radius: 10px; box-shadow: 0 4px 15px rgba(44, 95, 93, 0.15); border: 1px solid rgba(201, 169, 97, 0.2);
         }
-        
-        .card.ingresos {
-            background: linear-gradient(135deg, #5C6B4F 0%, #6B7F5C 100%);
-        }
-        
-        .card.egresos {
-            background: linear-gradient(135deg, #8B6F47 0%, #A0845C 100%);
-        }
-        
-        .card.saldo {
-            background: linear-gradient(135deg, #2C5F5D 0%, #1A3A3A 100%);
-            border: 1px solid #C9A961;
-        }
-        
-        .card h3 {
-            font-size: 0.85em;
-            margin-bottom: 10px;
-            opacity: 0.85;
-            font-weight: 400;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-        
-        .card .monto {
-            font-size: 1.8em;
-            font-weight: 600;
-            letter-spacing: -0.5px;
-        }
-        
-        .card .meta {
-            font-size: 0.85em;
-            margin-top: 8px;
-            opacity: 0.8;
-            color: #C9A961;
-            font-weight: 500;
-        }
-        
-        .controls {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 20px;
-            flex-wrap: wrap;
-        }
-        
+        .card.ingresos { background: linear-gradient(135deg, #5C6B4F 0%, #6B7F5C 100%); }
+        .card.egresos { background: linear-gradient(135deg, #8B6F47 0%, #A0845C 100%); }
+        .card.saldo { background: linear-gradient(135deg, #2C5F5D 0%, #1A3A3A 100%); border: 1px solid #C9A961; }
+        .card h3 { font-size: 0.85em; margin-bottom: 10px; opacity: 0.85; font-weight: 400; text-transform: uppercase; letter-spacing: 1px; }
+        .card .monto { font-size: 1.8em; font-weight: 600; letter-spacing: -0.5px; }
+        .card .meta { font-size: 0.85em; margin-top: 8px; opacity: 0.8; color: #C9A961; font-weight: 500; }
+        .controls { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; align-items: center; }
         button {
-            padding: 10px 20px;
-            border: none;
-            border-radius: 6px;
-            cursor: pointer;
-            font-weight: 500;
-            transition: all 0.3s;
-            font-size: 0.9em;
-            letter-spacing: 0.3px;
+            padding: 10px 20px; border: none; border-radius: 6px; cursor: pointer; font-weight: 500;
+            transition: all 0.3s; font-size: 0.9em; letter-spacing: 0.3px;
         }
-        
-        .btn-export {
-            background: #2C5F5D;
-            color: #FDFBF7;
-        }
-        
-        .btn-export:hover {
-            background: #1A3A3A;
-            transform: translateY(-1px);
-            box-shadow: 0 2px 8px rgba(44, 95, 93, 0.3);
-        }
-        
-        .btn-reset {
-            background: #8B6F47;
-            color: #FDFBF7;
-        }
-        
-        .btn-reset:hover {
-            background: #6B5536;
-        }
-        
-        .btn-save {
-            background: #5C6B4F;
-            color: #FDFBF7;
-        }
-        
-        .btn-save:hover {
-            background: #4A5640;
-            transform: translateY(-1px);
-        }
-        
-        .btn-add {
-            background: linear-gradient(135deg, #C9A961 0%, #A0845C 100%);
-            color: #FDFBF7;
-            font-weight: 600;
-            box-shadow: 0 2px 8px rgba(201, 169, 97, 0.3);
-        }
-        
-        .btn-add:hover {
-            background: linear-gradient(135deg, #A0845C 0%, #8B6F47 100%);
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(201, 169, 97, 0.4);
-        }
-        
-        .btn-delete {
-            background: transparent;
-            color: #8B6F47;
-            padding: 4px 8px;
-            font-size: 1.2em;
-            border: 1px solid #D4C9B3;
-        }
-        
-        .btn-delete:hover {
-            background: #8B6F47;
-            color: #FDFBF7;
-            border-color: #8B6F47;
-        }
-        
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 20px;
-            overflow-x: auto;
-            display: block;
-            background: #FDFBF7;
-        }
-        
-        thead {
-            background: #2C5F5D;
-            color: #FDFBF7;
-        }
-        
-        th, td {
-            padding: 14px 12px;
-            text-align: left;
-            border-bottom: 1px solid #E8E0D1;
-        }
-        
-        th {
-            font-weight: 500;
-            position: sticky;
-            top: 0;
-            text-transform: uppercase;
-            font-size: 0.8em;
-            letter-spacing: 0.8px;
-        }
-        
-        tbody tr:hover {
-            background: #F5F1EA;
-        }
-        
-        tbody tr.completed {
-            background: #E8EFE3;
-        }
-        
-        tbody tr.completed td {
-            color: #4A5640;
-        }
-        
-        tbody tr.manual {
-            border-left: 3px solid #C9A961;
-        }
-        
-        .checkbox {
-            width: 18px;
-            height: 18px;
-            cursor: pointer;
-            accent-color: #2C5F5D;
-        }
-        
+        .btn-add { background: linear-gradient(135deg, #C9A961 0%, #A0845C 100%); color: #FDFBF7; font-weight: 600; box-shadow: 0 2px 8px rgba(201, 169, 97, 0.3); }
+        .btn-add:hover { background: linear-gradient(135deg, #A0845C 0%, #8B6F47 100%); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(201, 169, 97, 0.4); }
+        .btn-export { background: #2C5F5D; color: #FDFBF7; }
+        .btn-export:hover { background: #1A3A3A; transform: translateY(-1px); box-shadow: 0 2px 8px rgba(44, 95, 93, 0.3); }
+        .btn-reset { background: #8B6F47; color: #FDFBF7; }
+        .btn-reset:hover { background: #6B5536; }
+        .btn-save { background: #5C6B4F; color: #FDFBF7; }
+        .btn-save:hover { background: #4A5640; transform: translateY(-1px); }
+        .btn-cloud { background: #4A5640; color: #FDFBF7; border: 1px solid #C9A961; }
+        .btn-cloud:hover { background: #2C5F5D; }
+        .btn-delete { background: transparent; color: #8B6F47; padding: 4px 8px; font-size: 1.2em; border: 1px solid #D4C9B3; }
+        .btn-delete:hover { background: #8B6F47; color: #FDFBF7; border-color: #8B6F47; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; overflow-x: auto; display: block; background: #FDFBF7; }
+        thead { background: #2C5F5D; color: #FDFBF7; }
+        th, td { padding: 14px 12px; text-align: left; border-bottom: 1px solid #E8E0D1; }
+        th { font-weight: 500; position: sticky; top: 0; text-transform: uppercase; font-size: 0.8em; letter-spacing: 0.8px; }
+        tbody tr:hover { background: #F5F1EA; }
+        tbody tr.completed { background: #E8EFE3; }
+        tbody tr.completed td { color: #4A5640; }
+        tbody tr.manual { border-left: 3px solid #C9A961; }
+        .checkbox { width: 18px; height: 18px; cursor: pointer; accent-color: #2C5F5D; }
         .monto-input {
-            width: 120px;
-            padding: 6px 8px;
-            border: 1px solid #D4C9B3;
-            border-radius: 4px;
-            font-family: 'Courier New', monospace;
-            background: #FDFBF7;
-            color: #2C3E2D;
-            font-size: 0.95em;
+            width: 120px; padding: 6px 8px; border: 1px solid #D4C9B3; border-radius: 4px;
+            font-family: 'Courier New', monospace; background: #FDFBF7; color: #2C3E2D; font-size: 0.95em;
         }
-        
-        .monto-input:hover, .monto-input:focus {
-            border-color: #2C5F5D;
-            outline: none;
-            box-shadow: 0 0 0 2px rgba(44, 95, 93, 0.1);
-        }
-        
-        .diferencia {
-            font-weight: 600;
-            font-size: 0.9em;
-            font-family: 'Courier New', monospace;
-        }
-        
-        .diferencia.positiva {
-            color: #5C6B4F;
-        }
-        
-        .diferencia.negativa {
-            color: #8B6F47;
-        }
-        
-        .tipo-ingreso {
-            color: #5C6B4F;
-            font-weight: 600;
-        }
-        
-        .tipo-egreso {
-            color: #8B6F47;
-            font-weight: 600;
-        }
-        
-        .nota {
-            font-size: 0.85em;
-            color: #6B7F5C;
-            font-style: italic;
-        }
-        
+        .monto-input:hover, .monto-input:focus { border-color: #2C5F5D; outline: none; box-shadow: 0 0 0 2px rgba(44, 95, 93, 0.1); }
+        .diferencia { font-weight: 600; font-size: 0.9em; font-family: 'Courier New', monospace; }
+        .diferencia.positiva { color: #5C6B4F; }
+        .diferencia.negativa { color: #8B6F47; }
+        .tipo-ingreso { color: #5C6B4F; font-weight: 600; }
+        .tipo-egreso { color: #8B6F47; font-weight: 600; }
+        .nota { font-size: 0.85em; color: #6B7F5C; font-style: italic; }
         .badge-manual {
-            display: inline-block;
-            background: #C9A961;
-            color: #FDFBF7;
-            padding: 2px 8px;
-            border-radius: 10px;
-            font-size: 0.7em;
-            font-weight: 600;
-            margin-left: 5px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
+            display: inline-block; background: #C9A961; color: #FDFBF7; padding: 2px 8px; border-radius: 10px;
+            font-size: 0.7em; font-weight: 600; margin-left: 5px; text-transform: uppercase; letter-spacing: 0.5px;
         }
-        
-        .alert {
-            padding: 15px 20px;
-            border-radius: 6px;
-            margin-bottom: 20px;
-            font-weight: 500;
-            border-left: 4px solid;
-        }
-        
-        .alert-warning {
-            background: #F5ECD7;
-            color: #6B5536;
-            border-left-color: #C9A961;
-        }
-        
-        .alert-success {
-            background: #E8EFE3;
-            color: #4A5640;
-            border-left-color: #5C6B4F;
-        }
-        
-        .alert-error {
-            background: #F5E6DC;
-            color: #8B6F47;
-            border-left-color: #A0845C;
-        }
-        
-        .progress-bar {
-            width: 100%;
-            height: 24px;
-            background: #E8E0D1;
-            border-radius: 12px;
-            overflow: hidden;
-            margin: 20px 0;
-            box-shadow: inset 0 1px 3px rgba(44, 62, 45, 0.1);
-        }
-        
+        .alert { padding: 15px 20px; border-radius: 6px; margin-bottom: 20px; font-weight: 500; border-left: 4px solid; }
+        .alert-warning { background: #F5ECD7; color: #6B5536; border-left-color: #C9A961; }
+        .alert-success { background: #E8EFE3; color: #4A5640; border-left-color: #5C6B4F; }
+        .alert-error { background: #F5E6DC; color: #8B6F47; border-left-color: #A0845C; }
+        .progress-bar { width: 100%; height: 24px; background: #E8E0D1; border-radius: 12px; overflow: hidden; margin: 20px 0; box-shadow: inset 0 1px 3px rgba(44, 62, 45, 0.1); }
         .progress-fill {
-            height: 100%;
-            background: linear-gradient(90deg, #2C5F5D 0%, #5C6B4F 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #FDFBF7;
-            font-weight: 500;
-            font-size: 0.85em;
-            letter-spacing: 0.5px;
-            transition: width 0.4s ease;
+            height: 100%; background: linear-gradient(90deg, #2C5F5D 0%, #5C6B4F 100%);
+            display: flex; align-items: center; justify-content: center; color: #FDFBF7;
+            font-weight: 500; font-size: 0.85em; letter-spacing: 0.5px; transition: width 0.4s ease;
         }
-        
-        @media (max-width: 768px) {
-            table {
-                font-size: 0.85em;
-            }
-            
-            .monto-input {
-                width: 90px;
-            }
-            
-            th, td {
-                padding: 10px 8px;
-            }
-            
-            .container {
-                padding: 20px 15px;
-            }
-        }
-        
+        .sync-status { font-size: 0.8em; color: #6B7F5C; margin-left: 10px; font-style: italic; }
         .modal {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(26, 58, 58, 0.6);
-            z-index: 1000;
-            align-items: center;
-            justify-content: center;
-            backdrop-filter: blur(4px);
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(26, 58, 58, 0.6); z-index: 1000; align-items: center; justify-content: center; backdrop-filter: blur(4px);
         }
-        
         .modal-content {
-            background: #FDFBF7;
-            padding: 30px;
-            border-radius: 10px;
-            max-width: 600px;
-            width: 90%;
-            max-height: 80vh;
-            overflow-y: auto;
-            box-shadow: 0 10px 40px rgba(44, 62, 45, 0.3);
-            border: 1px solid #E8E0D1;
+            background: #FDFBF7; padding: 30px; border-radius: 10px; max-width: 600px; width: 90%;
+            max-height: 80vh; overflow-y: auto; box-shadow: 0 10px 40px rgba(44, 62, 45, 0.3); border: 1px solid #E8E0D1;
         }
-        
-        .modal-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 20px;
-            border-bottom: 2px solid #E8E0D1;
-            padding-bottom: 15px;
+        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 2px solid #E8E0D1; padding-bottom: 15px; }
+        .modal-header h2 { color: #2C5F5D; font-weight: 600; }
+        .close { font-size: 1.5em; cursor: pointer; color: #8B6F47; transition: color 0.2s; }
+        .close:hover { color: #2C5F5D; }
+        textarea { width: 100%; min-height: 200px; padding: 12px; border: 1px solid #D4C9B3; border-radius: 6px; font-family: 'Courier New', monospace; margin-bottom: 15px; background: #FDFBF7; color: #2C3E2D; font-size: 0.9em; }
+        textarea:focus { outline: none; border-color: #2C5F5D; box-shadow: 0 0 0 2px rgba(44, 95, 93, 0.1); }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; color: #2C5F5D; font-weight: 500; font-size: 0.9em; text-transform: uppercase; letter-spacing: 0.5px; }
+        .form-group input, .form-group select {
+            width: 100%; padding: 10px 12px; border: 1px solid #D4C9B3; border-radius: 6px;
+            font-family: 'Segoe UI', sans-serif; font-size: 0.95em; background: #FDFBF7; color: #2C3E2D;
         }
-        
-        .modal-header h2 {
-            color: #2C5F5D;
-            font-weight: 600;
-        }
-        
-        .close {
-            font-size: 1.5em;
-            cursor: pointer;
-            color: #8B6F47;
-            transition: color 0.2s;
-        }
-        
-        .close:hover {
-            color: #2C5F5D;
-        }
-        
-        textarea {
-            width: 100%;
-            min-height: 200px;
-            padding: 12px;
-            border: 1px solid #D4C9B3;
-            border-radius: 6px;
-            font-family: 'Courier New', monospace;
-            margin-bottom: 15px;
-            background: #FDFBF7;
-            color: #2C3E2D;
-            font-size: 0.9em;
-        }
-        
-        textarea:focus {
-            outline: none;
-            border-color: #2C5F5D;
-            box-shadow: 0 0 0 2px rgba(44, 95, 93, 0.1);
-        }
-        
-        .form-group {
-            margin-bottom: 20px;
-        }
-        
-        .form-group label {
-            display: block;
-            margin-bottom: 8px;
-            color: #2C5F5D;
-            font-weight: 500;
-            font-size: 0.9em;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-        
-        .form-group input,
-        .form-group select {
-            width: 100%;
-            padding: 10px 12px;
-            border: 1px solid #D4C9B3;
-            border-radius: 6px;
-            font-family: 'Segoe UI', sans-serif;
-            font-size: 0.95em;
-            background: #FDFBF7;
-            color: #2C3E2D;
-        }
-        
-        .form-group input:focus,
-        .form-group select:focus {
-            outline: none;
-            border-color: #2C5F5D;
-            box-shadow: 0 0 0 2px rgba(44, 95, 93, 0.1);
-        }
-        
-        .form-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px;
-        }
-        
-        @media (max-width: 600px) {
-            .form-row {
-                grid-template-columns: 1fr;
-            }
-        }
-        
-        /* Tipografía premium */
-        h1, h2, h3 {
-            font-family: 'Georgia', 'Times New Roman', serif;
-        }
-        
-        body, button, input, td, th {
-            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
-        }
+        .form-group input:focus, .form-group select:focus { outline: none; border-color: #2C5F5D; box-shadow: 0 0 0 2px rgba(44, 95, 93, 0.1); }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        @media (max-width: 768px) { table { font-size: 0.85em; } .monto-input { width: 90px; } th, td { padding: 10px 8px; } .container { padding: 20px 15px; } .form-row { grid-template-columns: 1fr; } }
+        h1, h2, h3 { font-family: 'Georgia', 'Times New Roman', serif; }
+        body, button, input, td, th { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif; }
     </style>
 </head>
 <body>
@@ -507,77 +136,57 @@
         <div class="controls">
             <button class="btn-add" onclick="abrirModalNuevo()">+ Nuevo Movimiento</button>
             <button class="btn-save" onclick="guardarDatos()">Guardar</button>
+            <button class="btn-cloud" onclick="abrirConfigNube()">☁️ Configurar Nube</button>
             <button class="btn-export" onclick="exportarCSV()">Exportar CSV</button>
             <button class="btn-export" onclick="exportarJSON()">Copiar JSON</button>
             <button class="btn-export" onclick="importarJSON()">Importar JSON</button>
             <button class="btn-reset" onclick="resetearDatos()">Reiniciar</button>
+            <span class="sync-status" id="syncStatus">📱 Almacenamiento local</span>
         </div>
         
         <table>
             <thead>
                 <tr>
-                    <th>✓</th>
-                    <th>Fecha</th>
-                    <th>Concepto</th>
-                    <th>Tipo</th>
-                    <th>Monto Ideal</th>
-                    <th>Monto Real</th>
-                    <th>Diferencia</th>
-                    <th>Notas</th>
-                    <th>Acción</th>
+                    <th>✓</th><th>Fecha</th><th>Concepto</th><th>Tipo</th><th>Monto Ideal</th><th>Monto Real</th><th>Diferencia</th><th>Notas</th><th>Acción</th>
                 </tr>
             </thead>
-            <tbody id="tablaDatos">
-                <!-- Los datos se generan con JavaScript -->
-            </tbody>
+            <tbody id="tablaDatos"></tbody>
         </table>
     </div>
     
-    <!-- Modal para nuevo movimiento -->
+    <!-- Modal Nuevo Movimiento -->
     <div id="modalNuevo" class="modal">
         <div class="modal-content">
-            <div class="modal-header">
-                <h2>Nuevo Movimiento</h2>
-                <span class="close" onclick="cerrarModalNuevo()">&times;</span>
-            </div>
+            <div class="modal-header"><h2>Nuevo Movimiento</h2><span class="close" onclick="cerrarModalNuevo()">&times;</span></div>
             <form id="formNuevo" onsubmit="agregarMovimiento(event)">
                 <div class="form-row">
-                    <div class="form-group">
-                        <label>Fecha</label>
-                        <input type="date" id="nuevaFecha" required>
-                    </div>
-                    <div class="form-group">
-                        <label>Tipo</label>
-                        <select id="nuevoTipo" required>
-                            <option value="ingreso">Ingreso</option>
-                            <option value="egreso">Egreso</option>
-                        </select>
-                    </div>
+                    <div class="form-group"><label>Fecha</label><input type="date" id="nuevaFecha" required></div>
+                    <div class="form-group"><label>Tipo</label><select id="nuevoTipo" required><option value="ingreso">Ingreso</option><option value="egreso">Egreso</option></select></div>
                 </div>
-                <div class="form-group">
-                    <label>Concepto</label>
-                    <input type="text" id="nuevoConcepto" placeholder="Ej: Venta extra, Gasto inesperado" required>
-                </div>
-                <div class="form-group">
-                    <label>Monto (COP)</label>
-                    <input type="number" id="nuevoMonto" placeholder="0" min="0" required>
-                </div>
-                <div class="form-group">
-                    <label>Notas (opcional)</label>
-                    <input type="text" id="nuevoNota" placeholder="Observaciones">
-                </div>
+                <div class="form-group"><label>Concepto</label><input type="text" id="nuevoConcepto" placeholder="Ej: Venta extra, Gasto inesperado" required></div>
+                <div class="form-group"><label>Monto (COP)</label><input type="number" id="nuevoMonto" placeholder="0" min="0" required></div>
+                <div class="form-group"><label>Notas (opcional)</label><input type="text" id="nuevoNota" placeholder="Observaciones"></div>
                 <button type="submit" class="btn-save" style="width: 100%; margin-top: 10px;">Agregar Movimiento</button>
             </form>
         </div>
     </div>
     
-    <!-- Modal para importar JSON -->
+    <!-- Modal Configurar Nube -->
+    <div id="modalNube" class="modal">
+        <div class="modal-content">
+            <div class="modal-header"><h2>☁️ Sincronización en la Nube</h2><span class="close" onclick="cerrarConfigNube()">&times;</span></div>
+            <p style="margin-bottom: 15px; color: #6B7F5C;">Ingresa tu clave API y Bin ID de JSONBin.io para activar la sincronización automática entre dispositivos.</p>
+            <div class="form-group"><label>Master API Key</label><input type="password" id="cloudApiKey" placeholder="$2a$10$..."></div>
+            <div class="form-group"><label>Bin ID</label><input type="text" id="cloudBinId" placeholder="64f..."></div>
+            <button class="btn-save" onclick="guardarConfigNube()" style="width: 100%; margin-top: 10px;">Activar Sincronización</button>
+            <button class="btn-export" onclick="forzarSyncManual()" style="width: 100%; margin-top: 10px;">🔄 Sincronizar Ahora</button>
+        </div>
+    </div>
+    
+    <!-- Modal Importar JSON -->
     <div id="modalImportar" class="modal">
         <div class="modal-content">
-            <div class="modal-header">
-                <h2>Importar Datos JSON</h2>
-                <span class="close" onclick="cerrarModal()">&times;</span>
-            </div>
+            <div class="modal-header"><h2>Importar Datos JSON</h2><span class="close" onclick="cerrarModal()">&times;</span></div>
             <p style="margin-bottom: 15px; color: #6B7F5C;">Pega aquí los datos JSON que exportaste previamente:</p>
             <textarea id="jsonInput" placeholder='[{"fecha":...}]'></textarea>
             <button class="btn-save" onclick="confirmarImportar()">Importar Datos</button>
@@ -585,7 +194,6 @@
     </div>
 
     <script>
-        // Datos iniciales
         const datosIniciales = [
             { fecha: '01/07/2026', concepto: 'Saldo Inicial Davivienda', tipo: 'ingreso', montoIdeal: 366000, montoReal: 366000, completado: true, nota: '', manual: false },
             { fecha: '02/07/2026', concepto: 'Impuesto Carro Nerú', tipo: 'egreso', montoIdeal: 155000, montoReal: 155000, completado: false, nota: '', manual: false },
@@ -617,19 +225,20 @@
         ];
 
         let datos = [];
+        let syncInterval = null;
 
-        // Cargar datos al iniciar
         window.onload = function() {
-            cargarDatosGuardados();
+            cargarDatos();
             renderizarTabla();
             actualizarResumen();
+            iniciarAutoSync();
         };
 
-        function cargarDatosGuardados() {
+        function cargarDatos() {
             const guardados = localStorage.getItem('itinerarioJulio2026');
             if (guardados) {
                 datos = JSON.parse(guardados);
-                mostrarAlerta('Datos cargados automáticamente', 'success');
+                mostrarAlerta('Datos cargados desde almacenamiento local', 'success');
             } else {
                 datos = JSON.parse(JSON.stringify(datosIniciales));
             }
@@ -638,235 +247,140 @@
         function renderizarTabla() {
             const tbody = document.getElementById('tablaDatos');
             tbody.innerHTML = '';
-
             datos.forEach((item, index) => {
                 const tr = document.createElement('tr');
                 if (item.completado) tr.classList.add('completed');
                 if (item.manual) tr.classList.add('manual');
-
                 const diferencia = item.montoReal - item.montoIdeal;
                 const claseDiferencia = diferencia === 0 ? '' : (diferencia > 0 ? 'positiva' : 'negativa');
                 const simbolo = item.tipo === 'ingreso' ? '+' : '-';
                 const signoDiferencia = diferencia > 0 ? '+' : '';
-
                 tr.innerHTML = `
-                    <td>
-                        <input type="checkbox" class="checkbox" 
-                            ${item.completado ? 'checked' : ''} 
-                            onchange="toggleCompletado(${index})">
-                    </td>
+                    <td><input type="checkbox" class="checkbox" ${item.completado ? 'checked' : ''} onchange="toggleCompletado(${index})"></td>
                     <td>${item.fecha}</td>
-                    <td>
-                        ${item.concepto}
-                        ${item.manual ? '<span class="badge-manual">Manual</span>' : ''}
-                    </td>
-                    <td class="${item.tipo === 'ingreso' ? 'tipo-ingreso' : 'tipo-egreso'}">
-                        ${item.tipo === 'ingreso' ? '↑ Ingreso' : '↓ Egreso'}
-                    </td>
+                    <td>${item.concepto} ${item.manual ? '<span class="badge-manual">Manual</span>' : ''}</td>
+                    <td class="${item.tipo === 'ingreso' ? 'tipo-ingreso' : 'tipo-egreso'}">${item.tipo === 'ingreso' ? '↑ Ingreso' : '↓ Egreso'}</td>
                     <td style="font-family: 'Courier New', monospace;">$ ${item.montoIdeal.toLocaleString()}</td>
-                    <td>
-                        <input type="number" class="monto-input" 
-                            value="${item.montoReal}" 
-                            onchange="actualizarMontoReal(${index}, this.value)">
-                    </td>
-                    <td class="diferencia ${claseDiferencia}">
-                        ${diferencia !== 0 ? `${simbolo}$ ${signoDiferencia}${Math.abs(diferencia).toLocaleString()}` : '—'}
-                    </td>
+                    <td><input type="number" class="monto-input" value="${item.montoReal}" onchange="actualizarMontoReal(${index}, this.value)"></td>
+                    <td class="diferencia ${claseDiferencia}">${diferencia !== 0 ? `${simbolo}$ ${signoDiferencia}${Math.abs(diferencia).toLocaleString()}` : '—'}</td>
                     <td class="nota">${item.nota}</td>
-                    <td>
-                        <button class="btn-delete" onclick="eliminarMovimiento(${index})" title="Eliminar">×</button>
-                    </td>
+                    <td><button class="btn-delete" onclick="eliminarMovimiento(${index})" title="Eliminar">×</button></td>
                 `;
-
                 tbody.appendChild(tr);
             });
         }
 
-        function toggleCompletado(index) {
-            datos[index].completado = !datos[index].completado;
-            renderizarTabla();
-            actualizarResumen();
-            guardarDatos();
-        }
-
-        function actualizarMontoReal(index, valor) {
-            datos[index].montoReal = parseInt(valor) || 0;
-            renderizarTabla();
-            actualizarResumen();
-        }
+        function toggleCompletado(index) { datos[index].completado = !datos[index].completado; renderizarTabla(); actualizarResumen(); guardarDatos(); }
+        function actualizarMontoReal(index, valor) { datos[index].montoReal = parseInt(valor) || 0; renderizarTabla(); actualizarResumen(); guardarDatos(); }
 
         function actualizarResumen() {
             const totalIngresos = datos.filter(d => d.tipo === 'ingreso').reduce((sum, d) => sum + d.montoReal, 0);
             const totalEgresos = datos.filter(d => d.tipo === 'egreso').reduce((sum, d) => sum + d.montoReal, 0);
             const saldo = totalIngresos - totalEgresos;
-
             document.getElementById('totalIngresos').textContent = `$ ${totalIngresos.toLocaleString()}`;
             document.getElementById('totalEgresos').textContent = `$ ${totalEgresos.toLocaleString()}`;
             document.getElementById('saldoFinal').textContent = `$ ${saldo.toLocaleString()}`;
-
-            // Actualizar barra de progreso
             const completados = datos.filter(d => d.completado).length;
             const porcentaje = Math.round((completados / datos.length) * 100);
             document.getElementById('progressBar').style.width = `${porcentaje}%`;
             document.getElementById('progressBar').textContent = `${porcentaje}% completado`;
-
-            // Alerta si no se llega a la meta
-            if (saldo < 150000 && completados === datos.length) {
-                mostrarAlerta(`Te faltan $ ${(150000 - saldo).toLocaleString()} para llegar a la meta de $150,000`, 'warning');
-            } else if (saldo >= 150000 && completados === datos.length) {
-                mostrarAlerta('¡Meta alcanzada! Saldo final superior a $150,000', 'success');
-            }
-        }
-
-        function abrirModalNuevo() {
-            document.getElementById('modalNuevo').style.display = 'flex';
-            // Poner fecha de hoy por defecto
-            const hoy = new Date().toISOString().split('T')[0];
-            document.getElementById('nuevaFecha').value = hoy;
-        }
-
-        function cerrarModalNuevo() {
-            document.getElementById('modalNuevo').style.display = 'none';
-            document.getElementById('formNuevo').reset();
-        }
-
-        function agregarMovimiento(event) {
-            event.preventDefault();
-            
-            const fechaInput = document.getElementById('nuevaFecha').value;
-            const fechaParts = fechaInput.split('-');
-            const fechaFormateada = `${fechaParts[2]}/${fechaParts[1]}/${fechaParts[0]}`;
-            
-            const nuevoMovimiento = {
-                fecha: fechaFormateada,
-                concepto: document.getElementById('nuevoConcepto').value,
-                tipo: document.getElementById('nuevoTipo').value,
-                montoIdeal: parseInt(document.getElementById('nuevoMonto').value),
-                montoReal: parseInt(document.getElementById('nuevoMonto').value),
-                completado: false,
-                nota: document.getElementById('nuevoNota').value,
-                manual: true
-            };
-            
-            datos.push(nuevoMovimiento);
-            
-            // Ordenar por fecha
-            datos.sort((a, b) => {
-                const fechaA = a.fecha.split('/').reverse().join('');
-                const fechaB = b.fecha.split('/').reverse().join('');
-                return fechaA.localeCompare(fechaB);
-            });
-            
-            renderizarTabla();
-            actualizarResumen();
-            guardarDatos();
-            cerrarModalNuevo();
-            mostrarAlerta('Movimiento agregado correctamente', 'success');
-        }
-
-        function eliminarMovimiento(index) {
-            if (confirm('¿Estás seguro de eliminar este movimiento?')) {
-                datos.splice(index, 1);
-                renderizarTabla();
-                actualizarResumen();
-                guardarDatos();
-                mostrarAlerta('Movimiento eliminado', 'warning');
-            }
+            if (saldo < 150000 && completados === datos.length) mostrarAlerta(`Te faltan $ ${(150000 - saldo).toLocaleString()} para llegar a la meta de $150,000`, 'warning');
+            else if (saldo >= 150000 && completados === datos.length) mostrarAlerta('¡Meta alcanzada! Saldo final superior a $150,000', 'success');
         }
 
         function guardarDatos() {
             localStorage.setItem('itinerarioJulio2026', JSON.stringify(datos));
             mostrarAlerta('Datos guardados correctamente', 'success');
+            subirANube();
+        }
+
+        function abrirModalNuevo() { document.getElementById('modalNuevo').style.display = 'flex'; document.getElementById('nuevaFecha').value = new Date().toISOString().split('T')[0]; }
+        function cerrarModalNuevo() { document.getElementById('modalNuevo').style.display = 'none'; document.getElementById('formNuevo').reset(); }
+        function agregarMovimiento(event) {
+            event.preventDefault();
+            const fechaInput = document.getElementById('nuevaFecha').value;
+            const fechaParts = fechaInput.split('-');
+            const fechaFormateada = `${fechaParts[2]}/${fechaParts[1]}/${fechaParts[0]}`;
+            const nuevo = {
+                fecha: fechaFormateada, concepto: document.getElementById('nuevoConcepto').value,
+                tipo: document.getElementById('nuevoTipo').value, montoIdeal: parseInt(document.getElementById('nuevoMonto').value),
+                montoReal: parseInt(document.getElementById('nuevoMonto').value), completado: false,
+                nota: document.getElementById('nuevoNota').value, manual: true
+            };
+            datos.push(nuevo);
+            datos.sort((a, b) => a.fecha.split('/').reverse().join('').localeCompare(b.fecha.split('/').reverse().join('')));
+            renderizarTabla(); actualizarResumen(); guardarDatos(); cerrarModalNuevo();
+            mostrarAlerta('Movimiento agregado correctamente', 'success');
+        }
+        function eliminarMovimiento(index) { if(confirm('¿Eliminar este movimiento?')) { datos.splice(index, 1); renderizarTabla(); actualizarResumen(); guardarDatos(); mostrarAlerta('Movimiento eliminado', 'warning'); } }
+
+        function abrirConfigNube() { document.getElementById('modalNube').style.display = 'flex'; }
+        function cerrarConfigNube() { document.getElementById('modalNube').style.display = 'none'; }
+        function guardarConfigNube() {
+            const key = document.getElementById('cloudApiKey').value.trim();
+            const bin = document.getElementById('cloudBinId').value.trim();
+            if (!key || !bin) return mostrarAlerta('Completa ambos campos', 'error');
+            localStorage.setItem('cloudConfig', JSON.stringify({ apiKey: key, binId: bin }));
+            document.getElementById('syncStatus').textContent = '☁️ Sincronizado en la nube';
+            cerrarConfigNube(); forzarSyncManual();
+        }
+
+        async function subirANube() {
+            const config = JSON.parse(localStorage.getItem('cloudConfig') || '{}');
+            if (!config.apiKey || !config.binId) return;
+            try {
+                await fetch(`https://api.jsonbin.io/v3/b/${config.binId}`, {
+                    method: 'PUT', headers: { 'Content-Type': 'application/json', 'X-Master-Key': config.apiKey },
+                    body: JSON.stringify({ datos, timestamp: Date.now() })
+                });
+            } catch(e) { console.warn('Error al subir a la nube:', e); }
+        }
+
+        async function forzarSyncManual() {
+            const config = JSON.parse(localStorage.getItem('cloudConfig') || '{}');
+            if (!config.apiKey || !config.binId) return mostrarAlerta('Configura la nube primero', 'warning');
+            mostrarAlerta('🔄 Sincronizando...', 'success');
+            try {
+                const res = await fetch(`https://api.jsonbin.io/v3/b/${config.binId}`, { headers: { 'X-Master-Key': config.apiKey } });
+                const result = await res.json();
+                if (result.record && result.record.timestamp) {
+                    const localSync = parseInt(localStorage.getItem('lastCloudSync') || '0');
+                    if (result.record.timestamp > localSync) {
+                        datos = result.record.datos || datos;
+                        localStorage.setItem('lastCloudSync', result.record.timestamp);
+                        renderizarTabla(); actualizarResumen(); guardarDatos();
+                        mostrarAlerta('✅ Datos actualizados desde la nube', 'success');
+                    } else {
+                        mostrarAlerta('📱 Ya tienes la versión más reciente', 'success');
+                    }
+                }
+            } catch(e) { mostrarAlerta('❌ Error de conexión con la nube', 'error'); }
+        }
+
+        function iniciarAutoSync() {
+            if (syncInterval) clearInterval(syncInterval);
+            syncInterval = setInterval(forzarSyncManual, 300000); // Cada 5 minutos
         }
 
         function exportarCSV() {
             let csv = 'Fecha,Concepto,Tipo,Monto Ideal,Monto Real,Diferencia,Completado,Notas,Manual\n';
-            
-            datos.forEach(item => {
-                const diferencia = item.montoReal - item.montoIdeal;
-                csv += `${item.fecha},"${item.concepto}",${item.tipo},${item.montoIdeal},${item.montoReal},${diferencia},${item.completado},"${item.nota}",${item.manual}\n`;
-            });
-
-            const blob = new Blob([csv], { type: 'text/csv' });
-            const url = window.URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `itinerario_julio_2026_${new Date().toISOString().split('T')[0]}.csv`;
-            a.click();
-            
+            datos.forEach(item => { const d = item.montoReal - item.montoIdeal; csv += `${item.fecha},"${item.concepto}",${item.tipo},${item.montoIdeal},${item.montoReal},${d},${item.completado},"${item.nota}",${item.manual}\n`; });
+            const blob = new Blob([csv], { type: 'text/csv' }); const url = URL.createObjectURL(blob);
+            const a = document.createElement('a'); a.href = url; a.download = `itinerario_julio_2026_${new Date().toISOString().split('T')[0]}.csv`; a.click();
             mostrarAlerta('Archivo CSV descargado', 'success');
         }
-
-        function exportarJSON() {
-            const jsonStr = JSON.stringify(datos, null, 2);
-            navigator.clipboard.writeText(jsonStr).then(() => {
-                mostrarAlerta('JSON copiado al portapapeles', 'success');
-            });
-        }
-
-        function importarJSON() {
-            document.getElementById('modalImportar').style.display = 'flex';
-        }
-
+        function exportarJSON() { navigator.clipboard.writeText(JSON.stringify(datos, null, 2)).then(() => mostrarAlerta('JSON copiado al portapapeles', 'success')); }
+        function importarJSON() { document.getElementById('modalImportar').style.display = 'flex'; }
         function confirmarImportar() {
             try {
-                const jsonInput = document.getElementById('jsonInput').value;
-                const datosImportados = JSON.parse(jsonInput);
-                
-                if (Array.isArray(datosImportados)) {
-                    datos = datosImportados;
-                    renderizarTabla();
-                    actualizarResumen();
-                    guardarDatos();
-                    cerrarModal();
-                    mostrarAlerta('Datos importados correctamente', 'success');
-                } else {
-                    throw new Error('Formato inválido');
-                }
-            } catch (e) {
-                mostrarAlerta('Error al importar: Verifica el formato JSON', 'error');
-            }
+                const d = JSON.parse(document.getElementById('jsonInput').value);
+                if (Array.isArray(d)) { datos = d; renderizarTabla(); actualizarResumen(); guardarDatos(); cerrarModal(); mostrarAlerta('Datos importados', 'success'); }
+            } catch(e) { mostrarAlerta('Error al importar JSON', 'error'); }
         }
-
-        function cerrarModal() {
-            document.getElementById('modalImportar').style.display = 'none';
-        }
-
-        function resetearDatos() {
-            if (confirm('¿Estás seguro de reiniciar todos los datos? Se perderán los cambios.')) {
-                datos = JSON.parse(JSON.stringify(datosIniciales));
-                renderizarTabla();
-                actualizarResumen();
-                localStorage.removeItem('itinerarioJulio2026');
-                mostrarAlerta('Datos reiniciados', 'warning');
-            }
-        }
-
-        function mostrarAlerta(mensaje, tipo) {
-            const container = document.getElementById('alertContainer');
-            const alert = document.createElement('div');
-            alert.className = `alert alert-${tipo}`;
-            alert.textContent = mensaje;
-            
-            container.innerHTML = '';
-            container.appendChild(alert);
-            
-            setTimeout(() => {
-                alert.remove();
-            }, 3000);
-        }
-
-        // Cerrar modal al hacer clic fuera
-        window.onclick = function(event) {
-            const modalNuevo = document.getElementById('modalNuevo');
-            const modalImportar = document.getElementById('modalImportar');
-            if (event.target === modalNuevo) {
-                cerrarModalNuevo();
-            }
-            if (event.target === modalImportar) {
-                cerrarModal();
-            }
-        }
+        function cerrarModal() { document.getElementById('modalImportar').style.display = 'none'; }
+        function resetearDatos() { if(confirm('¿Reiniciar todo?')) { datos = JSON.parse(JSON.stringify(datosIniciales)); renderizarTabla(); actualizarResumen(); localStorage.removeItem('itinerarioJulio2026'); mostrarAlerta('Datos reiniciados', 'warning'); } }
+        function mostrarAlerta(m, t) { const c = document.getElementById('alertContainer'); const a = document.createElement('div'); a.className = `alert alert-${t}`; a.textContent = m; c.innerHTML = ''; c.appendChild(a); setTimeout(() => a.remove(), 3000); }
+        window.onclick = function(e) { if(e.target.id === 'modalNuevo') cerrarModalNuevo(); if(e.target.id === 'modalImportar') cerrarModal(); if(e.target.id === 'modalNube') cerrarConfigNube(); }
     </script>
 </body>
 </html>
