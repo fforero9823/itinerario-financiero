@@ -146,6 +146,33 @@
             transform: translateY(-1px);
         }
         
+        .btn-add {
+            background: linear-gradient(135deg, #C9A961 0%, #A0845C 100%);
+            color: #FDFBF7;
+            font-weight: 600;
+            box-shadow: 0 2px 8px rgba(201, 169, 97, 0.3);
+        }
+        
+        .btn-add:hover {
+            background: linear-gradient(135deg, #A0845C 0%, #8B6F47 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(201, 169, 97, 0.4);
+        }
+        
+        .btn-delete {
+            background: transparent;
+            color: #8B6F47;
+            padding: 4px 8px;
+            font-size: 1.2em;
+            border: 1px solid #D4C9B3;
+        }
+        
+        .btn-delete:hover {
+            background: #8B6F47;
+            color: #FDFBF7;
+            border-color: #8B6F47;
+        }
+        
         table {
             width: 100%;
             border-collapse: collapse;
@@ -185,6 +212,10 @@
         
         tbody tr.completed td {
             color: #4A5640;
+        }
+        
+        tbody tr.manual {
+            border-left: 3px solid #C9A961;
         }
         
         .checkbox {
@@ -239,6 +270,19 @@
             font-size: 0.85em;
             color: #6B7F5C;
             font-style: italic;
+        }
+        
+        .badge-manual {
+            display: inline-block;
+            background: #C9A961;
+            color: #FDFBF7;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 0.7em;
+            font-weight: 600;
+            margin-left: 5px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
         
         .alert {
@@ -378,6 +422,51 @@
             box-shadow: 0 0 0 2px rgba(44, 95, 93, 0.1);
         }
         
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #2C5F5D;
+            font-weight: 500;
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #D4C9B3;
+            border-radius: 6px;
+            font-family: 'Segoe UI', sans-serif;
+            font-size: 0.95em;
+            background: #FDFBF7;
+            color: #2C3E2D;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #2C5F5D;
+            box-shadow: 0 0 0 2px rgba(44, 95, 93, 0.1);
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        @media (max-width: 600px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+        
         /* Tipografía premium */
         h1, h2, h3 {
             font-family: 'Georgia', 'Times New Roman', serif;
@@ -416,6 +505,7 @@
         <div id="alertContainer"></div>
         
         <div class="controls">
+            <button class="btn-add" onclick="abrirModalNuevo()">+ Nuevo Movimiento</button>
             <button class="btn-save" onclick="guardarDatos()">Guardar</button>
             <button class="btn-export" onclick="exportarCSV()">Exportar CSV</button>
             <button class="btn-export" onclick="exportarJSON()">Copiar JSON</button>
@@ -434,12 +524,51 @@
                     <th>Monto Real</th>
                     <th>Diferencia</th>
                     <th>Notas</th>
+                    <th>Acción</th>
                 </tr>
             </thead>
             <tbody id="tablaDatos">
                 <!-- Los datos se generan con JavaScript -->
             </tbody>
         </table>
+    </div>
+    
+    <!-- Modal para nuevo movimiento -->
+    <div id="modalNuevo" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Nuevo Movimiento</h2>
+                <span class="close" onclick="cerrarModalNuevo()">&times;</span>
+            </div>
+            <form id="formNuevo" onsubmit="agregarMovimiento(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Fecha</label>
+                        <input type="date" id="nuevaFecha" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Tipo</label>
+                        <select id="nuevoTipo" required>
+                            <option value="ingreso">Ingreso</option>
+                            <option value="egreso">Egreso</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Concepto</label>
+                    <input type="text" id="nuevoConcepto" placeholder="Ej: Venta extra, Gasto inesperado" required>
+                </div>
+                <div class="form-group">
+                    <label>Monto (COP)</label>
+                    <input type="number" id="nuevoMonto" placeholder="0" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label>Notas (opcional)</label>
+                    <input type="text" id="nuevoNota" placeholder="Observaciones">
+                </div>
+                <button type="submit" class="btn-save" style="width: 100%; margin-top: 10px;">Agregar Movimiento</button>
+            </form>
+        </div>
     </div>
     
     <!-- Modal para importar JSON -->
@@ -458,33 +587,33 @@
     <script>
         // Datos iniciales
         const datosIniciales = [
-            { fecha: '01/07/2026', concepto: 'Saldo Inicial Davivienda', tipo: 'ingreso', montoIdeal: 366000, montoReal: 366000, completado: true, nota: '' },
-            { fecha: '02/07/2026', concepto: 'Impuesto Carro Nerú', tipo: 'egreso', montoIdeal: 155000, montoReal: 155000, completado: false, nota: '' },
-            { fecha: '05/07/2026', concepto: 'SS Pipe (Mitad 1)', tipo: 'egreso', montoIdeal: 540000, montoReal: 540000, completado: false, nota: 'Usar cupo TC' },
-            { fecha: '05/07/2026', concepto: 'SS luu Atrasada', tipo: 'egreso', montoIdeal: 540000, montoReal: 540000, completado: false, nota: 'Usar cupo TC' },
-            { fecha: '05/07/2026', concepto: 'SS luu Mes Actual', tipo: 'egreso', montoIdeal: 947800, montoReal: 947800, completado: false, nota: 'Usar cupo TC' },
-            { fecha: '05/07/2026', concepto: 'Terapia + Medicamentos', tipo: 'egreso', montoIdeal: 450000, montoReal: 450000, completado: false, nota: 'Usar cupo TC' },
-            { fecha: '05/07/2026', concepto: 'Mercado (Parte 1)', tipo: 'egreso', montoIdeal: 300000, montoReal: 300000, completado: false, nota: 'Usar cupo TC' },
-            { fecha: '05/07/2026', concepto: 'Flores/Weed', tipo: 'egreso', montoIdeal: 200000, montoReal: 200000, completado: false, nota: 'Usar cupo TC' },
-            { fecha: '10/07/2026', concepto: 'Contrato UIS luu', tipo: 'ingreso', montoIdeal: 5880000, montoReal: 5880000, completado: false, nota: '' },
-            { fecha: '10/07/2026', concepto: 'Niños (Gatos)', tipo: 'egreso', montoIdeal: 500000, montoReal: 500000, completado: false, nota: '' },
-            { fecha: '10/07/2026', concepto: 'Cuota Nerú (1 de 2)', tipo: 'egreso', montoIdeal: 1084000, montoReal: 1084000, completado: false, nota: '' },
-            { fecha: '15/07/2026', concepto: 'Demanda', tipo: 'ingreso', montoIdeal: 4500000, montoReal: 4500000, completado: false, nota: '' },
-            { fecha: '15/07/2026', concepto: 'Tanqueada', tipo: 'egreso', montoIdeal: 360000, montoReal: 360000, completado: false, nota: '' },
-            { fecha: '15/07/2026', concepto: 'Mercado (Parte 2)', tipo: 'egreso', montoIdeal: 300000, montoReal: 300000, completado: false, nota: '' },
-            { fecha: '17/07/2026', concepto: 'Salario Pipe', tipo: 'ingreso', montoIdeal: 2250000, montoReal: 2250000, completado: false, nota: '' },
-            { fecha: '17/07/2026', concepto: 'Crédito Banco de Bogotá', tipo: 'egreso', montoIdeal: 315000, montoReal: 315000, completado: false, nota: '' },
-            { fecha: '18/07/2026', concepto: 'Deuda luu', tipo: 'egreso', montoIdeal: 500000, montoReal: 500000, completado: false, nota: '' },
-            { fecha: '19/07/2026', concepto: 'SOAT', tipo: 'egreso', montoIdeal: 680000, montoReal: 680000, completado: false, nota: '' },
-            { fecha: '20/07/2026', concepto: 'TC Pipe', tipo: 'egreso', montoIdeal: 695000, montoReal: 695000, completado: false, nota: '' },
-            { fecha: '20/07/2026', concepto: 'TC luu', tipo: 'egreso', montoIdeal: 2000000, montoReal: 2000000, completado: false, nota: '' },
-            { fecha: '22/07/2026', concepto: 'Parche (Ocio)', tipo: 'egreso', montoIdeal: 500000, montoReal: 500000, completado: false, nota: '' },
-            { fecha: '25/07/2026', concepto: 'Tecnicomecánica', tipo: 'egreso', montoIdeal: 370000, montoReal: 370000, completado: false, nota: '' },
-            { fecha: '25/07/2026', concepto: 'Kasa (Crédito Hipotecario)', tipo: 'egreso', montoIdeal: 1057000, montoReal: 1057000, completado: false, nota: '' },
-            { fecha: '25/07/2026', concepto: 'Cuota Nerú (2 de 2)', tipo: 'egreso', montoIdeal: 1084000, montoReal: 1084000, completado: false, nota: '' },
-            { fecha: '28/07/2026', concepto: 'SS Pipe (Mitad 2)', tipo: 'egreso', montoIdeal: 540000, montoReal: 540000, completado: false, nota: 'Usar cupo TC' },
-            { fecha: '30/07/2026', concepto: 'Kathe', tipo: 'ingreso', montoIdeal: 700000, montoReal: 700000, completado: false, nota: '' },
-            { fecha: '31/07/2026', concepto: 'Deuda Sara', tipo: 'egreso', montoIdeal: 500000, montoReal: 500000, completado: false, nota: '' }
+            { fecha: '01/07/2026', concepto: 'Saldo Inicial Davivienda', tipo: 'ingreso', montoIdeal: 366000, montoReal: 366000, completado: true, nota: '', manual: false },
+            { fecha: '02/07/2026', concepto: 'Impuesto Carro Nerú', tipo: 'egreso', montoIdeal: 155000, montoReal: 155000, completado: false, nota: '', manual: false },
+            { fecha: '05/07/2026', concepto: 'SS Pipe (Mitad 1)', tipo: 'egreso', montoIdeal: 540000, montoReal: 540000, completado: false, nota: 'Usar cupo TC', manual: false },
+            { fecha: '05/07/2026', concepto: 'SS luu Atrasada', tipo: 'egreso', montoIdeal: 540000, montoReal: 540000, completado: false, nota: 'Usar cupo TC', manual: false },
+            { fecha: '05/07/2026', concepto: 'SS luu Mes Actual', tipo: 'egreso', montoIdeal: 947800, montoReal: 947800, completado: false, nota: 'Usar cupo TC', manual: false },
+            { fecha: '05/07/2026', concepto: 'Terapia + Medicamentos', tipo: 'egreso', montoIdeal: 450000, montoReal: 450000, completado: false, nota: 'Usar cupo TC', manual: false },
+            { fecha: '05/07/2026', concepto: 'Mercado (Parte 1)', tipo: 'egreso', montoIdeal: 300000, montoReal: 300000, completado: false, nota: 'Usar cupo TC', manual: false },
+            { fecha: '05/07/2026', concepto: 'Flores/Weed', tipo: 'egreso', montoIdeal: 200000, montoReal: 200000, completado: false, nota: 'Usar cupo TC', manual: false },
+            { fecha: '10/07/2026', concepto: 'Contrato UIS luu', tipo: 'ingreso', montoIdeal: 5880000, montoReal: 5880000, completado: false, nota: '', manual: false },
+            { fecha: '10/07/2026', concepto: 'Niños (Gatos)', tipo: 'egreso', montoIdeal: 500000, montoReal: 500000, completado: false, nota: '', manual: false },
+            { fecha: '10/07/2026', concepto: 'Cuota Nerú (1 de 2)', tipo: 'egreso', montoIdeal: 1084000, montoReal: 1084000, completado: false, nota: '', manual: false },
+            { fecha: '15/07/2026', concepto: 'Demanda', tipo: 'ingreso', montoIdeal: 4500000, montoReal: 4500000, completado: false, nota: '', manual: false },
+            { fecha: '15/07/2026', concepto: 'Tanqueada', tipo: 'egreso', montoIdeal: 360000, montoReal: 360000, completado: false, nota: '', manual: false },
+            { fecha: '15/07/2026', concepto: 'Mercado (Parte 2)', tipo: 'egreso', montoIdeal: 300000, montoReal: 300000, completado: false, nota: '', manual: false },
+            { fecha: '17/07/2026', concepto: 'Salario Pipe', tipo: 'ingreso', montoIdeal: 2250000, montoReal: 2250000, completado: false, nota: '', manual: false },
+            { fecha: '17/07/2026', concepto: 'Crédito Banco de Bogotá', tipo: 'egreso', montoIdeal: 315000, montoReal: 315000, completado: false, nota: '', manual: false },
+            { fecha: '18/07/2026', concepto: 'Deuda luu', tipo: 'egreso', montoIdeal: 500000, montoReal: 500000, completado: false, nota: '', manual: false },
+            { fecha: '19/07/2026', concepto: 'SOAT', tipo: 'egreso', montoIdeal: 680000, montoReal: 680000, completado: false, nota: '', manual: false },
+            { fecha: '20/07/2026', concepto: 'TC Pipe', tipo: 'egreso', montoIdeal: 695000, montoReal: 695000, completado: false, nota: '', manual: false },
+            { fecha: '20/07/2026', concepto: 'TC luu', tipo: 'egreso', montoIdeal: 2000000, montoReal: 2000000, completado: false, nota: '', manual: false },
+            { fecha: '22/07/2026', concepto: 'Parche (Ocio)', tipo: 'egreso', montoIdeal: 500000, montoReal: 500000, completado: false, nota: '', manual: false },
+            { fecha: '25/07/2026', concepto: 'Tecnicomecánica', tipo: 'egreso', montoIdeal: 370000, montoReal: 370000, completado: false, nota: '', manual: false },
+            { fecha: '25/07/2026', concepto: 'Kasa (Crédito Hipotecario)', tipo: 'egreso', montoIdeal: 1057000, montoReal: 1057000, completado: false, nota: '', manual: false },
+            { fecha: '25/07/2026', concepto: 'Cuota Nerú (2 de 2)', tipo: 'egreso', montoIdeal: 1084000, montoReal: 1084000, completado: false, nota: '', manual: false },
+            { fecha: '28/07/2026', concepto: 'SS Pipe (Mitad 2)', tipo: 'egreso', montoIdeal: 540000, montoReal: 540000, completado: false, nota: 'Usar cupo TC', manual: false },
+            { fecha: '30/07/2026', concepto: 'Kathe', tipo: 'ingreso', montoIdeal: 700000, montoReal: 700000, completado: false, nota: '', manual: false },
+            { fecha: '31/07/2026', concepto: 'Deuda Sara', tipo: 'egreso', montoIdeal: 500000, montoReal: 500000, completado: false, nota: '', manual: false }
         ];
 
         let datos = [];
@@ -513,6 +642,7 @@
             datos.forEach((item, index) => {
                 const tr = document.createElement('tr');
                 if (item.completado) tr.classList.add('completed');
+                if (item.manual) tr.classList.add('manual');
 
                 const diferencia = item.montoReal - item.montoIdeal;
                 const claseDiferencia = diferencia === 0 ? '' : (diferencia > 0 ? 'positiva' : 'negativa');
@@ -526,7 +656,10 @@
                             onchange="toggleCompletado(${index})">
                     </td>
                     <td>${item.fecha}</td>
-                    <td>${item.concepto}</td>
+                    <td>
+                        ${item.concepto}
+                        ${item.manual ? '<span class="badge-manual">Manual</span>' : ''}
+                    </td>
                     <td class="${item.tipo === 'ingreso' ? 'tipo-ingreso' : 'tipo-egreso'}">
                         ${item.tipo === 'ingreso' ? '↑ Ingreso' : '↓ Egreso'}
                     </td>
@@ -540,6 +673,9 @@
                         ${diferencia !== 0 ? `${simbolo}$ ${signoDiferencia}${Math.abs(diferencia).toLocaleString()}` : '—'}
                     </td>
                     <td class="nota">${item.nota}</td>
+                    <td>
+                        <button class="btn-delete" onclick="eliminarMovimiento(${index})" title="Eliminar">×</button>
+                    </td>
                 `;
 
                 tbody.appendChild(tr);
@@ -582,17 +718,73 @@
             }
         }
 
+        function abrirModalNuevo() {
+            document.getElementById('modalNuevo').style.display = 'flex';
+            // Poner fecha de hoy por defecto
+            const hoy = new Date().toISOString().split('T')[0];
+            document.getElementById('nuevaFecha').value = hoy;
+        }
+
+        function cerrarModalNuevo() {
+            document.getElementById('modalNuevo').style.display = 'none';
+            document.getElementById('formNuevo').reset();
+        }
+
+        function agregarMovimiento(event) {
+            event.preventDefault();
+            
+            const fechaInput = document.getElementById('nuevaFecha').value;
+            const fechaParts = fechaInput.split('-');
+            const fechaFormateada = `${fechaParts[2]}/${fechaParts[1]}/${fechaParts[0]}`;
+            
+            const nuevoMovimiento = {
+                fecha: fechaFormateada,
+                concepto: document.getElementById('nuevoConcepto').value,
+                tipo: document.getElementById('nuevoTipo').value,
+                montoIdeal: parseInt(document.getElementById('nuevoMonto').value),
+                montoReal: parseInt(document.getElementById('nuevoMonto').value),
+                completado: false,
+                nota: document.getElementById('nuevoNota').value,
+                manual: true
+            };
+            
+            datos.push(nuevoMovimiento);
+            
+            // Ordenar por fecha
+            datos.sort((a, b) => {
+                const fechaA = a.fecha.split('/').reverse().join('');
+                const fechaB = b.fecha.split('/').reverse().join('');
+                return fechaA.localeCompare(fechaB);
+            });
+            
+            renderizarTabla();
+            actualizarResumen();
+            guardarDatos();
+            cerrarModalNuevo();
+            mostrarAlerta('Movimiento agregado correctamente', 'success');
+        }
+
+        function eliminarMovimiento(index) {
+            if (confirm('¿Estás seguro de eliminar este movimiento?')) {
+                datos.splice(index, 1);
+                renderizarTabla();
+                actualizarResumen();
+                guardarDatos();
+                mostrarAlerta('Movimiento eliminado', 'warning');
+            }
+        }
+
         function guardarDatos() {
             localStorage.setItem('itinerarioJulio2026', JSON.stringify(datos));
             mostrarAlerta('Datos guardados correctamente', 'success');
         }
 
         function exportarCSV() {
-            let csv = 'Fecha,Concepto,Tipo,Monto Ideal,Monto Real,Diferencia,Completado,Notas\n';
+            let csv = 'Fecha,Concepto,Tipo,Monto Ideal,Monto Real,Diferencia,Completado,Notas,Manual\n';
             
             datos.forEach(item => {
                 const diferencia = item.montoReal - item.montoIdeal;
-                csv += `${item.fecha},"${item.concepto}",${item.tipo},${item.montoIdeal},${item.montoReal},${diferencia},${item.completado},"${item.nota}"\n`;
+                csv += `${item.fecha},"${item.concepto}",${item.tipo},${item.montoIdeal},${item.montoReal},${diferencia},${item.completado},"${item.nota}",${item.manual}\n`;
             });
 
             const blob = new Blob([csv], { type: 'text/csv' });
@@ -666,8 +858,12 @@
 
         // Cerrar modal al hacer clic fuera
         window.onclick = function(event) {
-            const modal = document.getElementById('modalImportar');
-            if (event.target === modal) {
+            const modalNuevo = document.getElementById('modalNuevo');
+            const modalImportar = document.getElementById('modalImportar');
+            if (event.target === modalNuevo) {
+                cerrarModalNuevo();
+            }
+            if (event.target === modalImportar) {
                 cerrarModal();
             }
         }
